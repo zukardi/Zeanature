@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeanature — Live green Live better | Eco Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .eco-gradient { background: linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%); }
+    .card-hover { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(5, 150, 105, 0.18); }
+    @keyframes pulseLeaf {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .leaf-pulse { animation: pulseLeaf 3s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased">
+
+  <!-- Top Bar (Shopee/Tokopedia Style) -->
+  <div class="bg-emerald-900 text-emerald-50 text-xs py-1.5 px-4 hidden md:block">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-4">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>100% Bebas Kemasan Plastik Sekali Pakai</span>
+        </span>
+        <span>|</span>
+        <button onclick="openToast('Program Mitra Eco-Seller Zeanature: Gratis komisi 0% untuk UMKM ramah lingkungan!')" class="hover:text-emerald-300 transition">Mulai Berjualan di Zeanature</button>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button onclick="openOrdersModal()" class="hover:text-emerald-300 transition">Lacak Pesanan</button>
+        <span>|</span>
+        <button onclick="openToast('Promo Hari Ini: Gunakan kode ZEAGREEN10 untuk diskon 10%!')" class="hover:text-emerald-300 transition font-medium text-amber-300">Kode Promo: ZEAGREEN10</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 md:gap-6">
+      
+      <!-- Brand Logo + Tagline -->
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+        <!-- Custom SVG Logo Zeanature -->
+        <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl eco-gradient flex items-center justify-center shadow-md shadow-emerald-600/20 leaf-pulse">
+          <svg class="w-7 h-7 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 11V9C12 5.68629 14.6863 3 18 3C21.3137 3 24 5.68629 24 9V11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M7 11H29L30.5 29C30.65 30.8 29.2 32.3 27.4 32.3H8.6C6.8 32.3 5.35 30.8 5.5 29L7 11Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M18 26.5C18 26.5 24.5 23.5 24.5 17.5C24.5 15.2 22.8 14 20.8 14C18.8 14 18 16 18 16C18 16 17.2 14 15.2 14C13.2 14 11.5 15.2 11.5 17.5C11.5 23.5 18 26.5 18 26.5Z" fill="#A7F3D0"/>
+            <path d="M18 16V26.5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1">
+            <span class="text-xl md:text-2xl font-extrabold tracking-tight text-emerald-900">Zea<span class="text-emerald-600">nature</span></span>
+          </div>
+          <p class="text-[10px] md:text-xs font-semibold tracking-wide text-emerald-600 -mt-1">Live green Live better</p>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-2xl">
+        <div class="relative flex items-center">
+          <input 
+            id="searchInput"
+            type="text" 
+            oninput="applyFilters()"
+            placeholder="Cari sikat gigi bambu, sabun organik, botol stainless..." 
+            class="w-full pl-4 pr-12 py-2.5 text-sm bg-stone-100 border border-stone-200 rounded-xl focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
+          />
+          <button onclick="applyFilters()" class="absolute right-1.5 bg-emerald-600 hover:bg-emerald-700 text-white p-2 rounded-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 md:gap-3 shrink-0">
+        <!-- Plastic Saved Badge -->
+        <button onclick="openImpactModal()" title="Total Plastik yang Kamu Selamatkan" class="hidden lg:flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 px-3 py-2 rounded-xl text-xs font-semibold transition">
+          <span>🌱</span>
+          <div class="text-left">
+            <div class="text-[10px] text-emerald-600 leading-none">Jejak Plastikmu</div>
+            <div id="headerPlasticSaved" class="font-bold text-emerald-900">0g Terselamatkan</div>
+          </div>
+        </button>
+
+        <!-- Orders History -->
+        <button onclick="openOrdersModal()" class="relative p-2.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition" title="Pesanan Saya">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+          <span id="orderBadge" class="hidden absolute -top-0.5 -right-0.5 bg-amber-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button onclick="toggleCart(true)" class="relative p-2.5 text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition" title="Keranjang Belanja">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cartCountBadge" class="absolute -top-0.5 -right-0.5 bg-emerald-600 text-white text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Pills Bar -->
+    <div class="border-t border-stone-100 bg-white">
+      <div id="categoryBar" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-7">
+
+    <!-- Hero Banner + Promo Cards -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 eco-gradient rounded-2xl p-6 md:p-8 text-white relative overflow-hidden flex flex-col justify-between min-h-[220px] shadow-lg shadow-emerald-700/15">
+        <div class="relative z-10 max-w-lg">
+          <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            🌿 Gerakan Zero-Waste Indonesia
+          </span>
+          <h1 class="text-2xl md:text-4xl font-extrabold leading-tight mb-2">
+            Belanja Kebutuhan Harian Tanpa Sampah Plastik
+          </h1>
+          <p class="text-emerald-50 text-sm md:text-base mb-5">
+            Setiap produk di <strong>Zeanature</strong> dikemas ramah lingkungan & menghitung otomatis gram sampah plastik yang berhasil kamu kurangi.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#katalog" class="bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-sm px-5 py-2.5 rounded-xl shadow transition">
+              Mulai Belanja Hijau
+            </a>
+            <button onclick="copyPromoCode()" class="bg-emerald-950/35 hover:bg-emerald-950/50 border border-white/30 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              Salin Voucher: ZEAGREEN10
+            </button>
+          </div>
+        </div>
+        <!-- Decorative Circles -->
+        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-white/10"></div>
+        <div class="absolute right-12 -top-10 w-36 h-36 rounded-full bg-emerald-300/20"></div>
+      </div>
+
+      <!-- Right Side Highlight Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-1 gap-4">
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-200/60 px-2.5 py-0.5 rounded-md">Kurir Rendah Emisi</span>
+            <h3 class="font-bold text-slate-800 text-base mt-2">Pengiriman Sepeda & EV</h3>
+            <p class="text-xs text-slate-600 mt-1">Pilih kurir hijau saat checkout untuk pengiriman 0g emisi karbon.</p>
+          </div>
+          <div class="text-xs font-bold text-amber-800 mt-3 flex items-center gap-1">
+            <span>🚲 Gratis Ongkir Min. Rp50rb</span>
+          </div>
+        </div>
+
+        <div class="bg-teal-50 border border-teal-200/80 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-200/60 px-2.5 py-0.5 rounded-md">Dampak Nyata</span>
+            <h3 class="font-bold text-slate-800 text-base mt-2">Kalkulator Jejak Plastik</h3>
+            <p class="text-xs text-slate-600 mt-1">Lihat konversi gram plastik yang dihindari setara botol air kemasan.</p>
+          </div>
+          <button onclick="openImpactModal()" class="text-left text-xs font-bold text-teal-800 hover:underline mt-3">
+            Cek Statistik Dampaknya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eco Flash Sale Section -->
+    <section class="bg-white rounded-2xl border border-emerald-100 p-4 md:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 text-emerald-700 font-extrabold text-lg md:text-xl">
+            <span>⚡ ECO FLASH SALE</span>
+          </div>
+          <div class="flex items-center gap-1 text-xs font-bold">
+            <span id="timerH" class="bg-slate-900 text-white px-2 py-1 rounded-md">02</span>
+            <span>:</span>
+            <span id="timerM" class="bg-slate-900 text-white px-2 py-1 rounded-md">45</span>
+            <span>:</span>
+            <span id="timerS" class="bg-emerald-600 text-white px-2 py-1 rounded-md">19</span>
+          </div>
+        </div>
+        <span class="text-xs text-slate-500 font-medium">Harga spesial produk ramah lingkungan pilihan hari ini</span>
+      </div>
+
+      <div id="flashSaleGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Filter & Sort Toolbar -->
+    <section id="katalog" class="space-y-4">
+      <div class="bg-white p-3.5 rounded-2xl border border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-700 mr-1">Filter Cepat:</span>
+          <button id="filterOfficial" onclick="toggleQuickFilter('official')" class="px-3 py-1.5 rounded-lg border border-stone-200 font-semibold text-slate-600 hover:border-emerald-500 transition">
+            ✅ Official Eco Store
+          </button>
+          <button id="filterHighImpact" onclick="toggleQuickFilter('highImpact')" class="px-3 py-1.5 rounded-lg border border-stone-200 font-semibold text-slate-600 hover:border-emerald-500 transition">
+            ♻️ Hemat ≥50g Plastik
+          </button>
+          <button id="filterFreeShip" onclick="toggleQuickFilter('freeShip')" class="px-3 py-1.5 rounded-lg border border-stone-200 font-semibold text-slate-600 hover:border-emerald-500 transition">
+            🚚 Bebas Ongkir Eco
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-500 font-medium">Urutkan:</span>
+          <select id="sortSelect" onchange="applyFilters()" class="bg-stone-100 border border-stone-200 rounded-lg px-3 py-1.5 font-semibold text-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="popular">Paling Laris</option>
+            <option value="impact">Hemat Plastik Terbanyak</option>
+            <option value="price-asc">Harga Terendah</option>
+            <option value="price-desc">Harga Tertinggi</option>
+            <option value="rating">Rating Tertinggi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 md:gap-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200 p-12 text-center">
+        <div class="text-4xl mb-3">🌿</div>
+        <h3 class="font-bold text-slate-800 text-lg">Produk tidak ditemukan</h3>
+        <p class="text-sm text-slate-500 mt-1 mb-4">Coba kata kunci lain atau reset filter pencarianmu.</p>
+        <button onclick="resetFilters()" class="bg-emerald-600 text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-emerald-700 transition">
+          Reset Semua Filter
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg eco-gradient flex items-center justify-center text-white font-bold">Z</div>
+          <span class="text-lg font-extrabold text-emerald-900">Zeanature</span>
+        </div>
+        <p class="text-xs font-semibold text-emerald-600">Live green Live better</p>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          Platform marketplace ramah lingkungan & zero-waste pertama untuk mendukung gaya hidup berkelanjutan tanpa sampah plastik sekali pakai.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-3">Kategori Populer</h4>
+        <ul class="space-y-2 text-xs text-slate-500">
+          <li>Perawatan Diri Organik</li>
+          <li>Alat Makan & Dapur Zero-Waste</li>
+          <li>Tas & Fashion Daur Ulang</li>
+          <li>Kebersihan Rumah Alami</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-3">Jaminan Hijau Zeanature</h4>
+        <ul class="space-y-2 text-xs text-slate-500">
+          <li>✓ 100% Kemasan Kardus/Kertas Daur Ulang</li>
+          <li>✓ Tanpa Bubble Wrap Plastik</li>
+          <li>✓ Opsi Kurir Listrik & Sepeda</li>
+          <li>✓ Terverifikasi UMKM Lokal</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 mb-3">Metode Pembayaran</h4>
+        <div class="flex flex-wrap gap-2 text-xs font-bold text-slate-600">
+          <span class="px-2.5 py-1 bg-stone-100 rounded border">ZeaPay</span>
+          <span class="px-2.5 py-1 bg-stone-100 rounded border">QRIS</span>
+          <span class="px-2.5 py-1 bg-stone-100 rounded border">Transfer Bank</span>
+          <span class="px-2.5 py-1 bg-stone-100 rounded border">COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-stone-100 py-4 text-center text-xs text-slate-500">
+      © 2026 Zeanature — Live green Live better. Marketplace Ramah Lingkungan.
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-stone-200 flex items-center justify-between bg-emerald-50/60">
+        <div>
+          <h2 class="font-extrabold text-lg text-slate-800">Keranjang Hijau</h2>
+          <p class="text-xs text-emerald-700 font-medium">Dikelompokkan per toko eco-partner</p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 hover:bg-stone-200 rounded-xl text-slate-600">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Cart Summary & Checkout -->
+      <div id="cartFooter" class="border-t border-stone-200 p-4 bg-stone-50 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800">Checkout Ramah Lingkungan</h3>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Pengiriman</label>
+          <input id="checkoutAddress" type="text" value="Jl. Hijau Lestari No. 12, Jakarta Barat" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Kurir Rendah Emisi</label>
+          <div class="grid grid-cols-1 gap-2">
+            <label class="flex items-center justify-between p-3 border rounded-xl cursor-pointer hover:border-emerald-500 bg-emerald-50/40 border-emerald-400">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="courier" value="0" data-name="ZeaBike / Kurir Listrik (0g Emisi)" checked onchange="updateCheckoutTotal()">
+                <div>
+                  <div class="font-bold text-xs text-emerald-900">🚲 ZeaBike / Kurir EV (0g Emisi)</div>
+                  <div class="text-[11px] text-slate-500">Estimasi tiba hari ini • Kemasan tanpa lakban plastik</div>
+                </div>
+              </div>
+              <span class="font-bold text-xs text-emerald-700">Gratis</span>
+            </label>
+            <label class="flex items-center justify-between p-3 border border-stone-200 rounded-xl cursor-pointer hover:border-emerald-500">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="courier" value="9000" data-name="Eco-Reguler Carbon Neutral" onchange="updateCheckoutTotal()">
+                <div>
+                  <div class="font-bold text-xs text-slate-800">🌿 Eco-Reguler Carbon Neutral</div>
+                  <div class="text-[11px] text-slate-500">Estimasi 1-2 hari • Kompensasi pohon otomatis</div>
+                </div>
+              </div>
+              <span class="font-bold text-xs text-slate-700">Rp9.000</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Metode Pembayaran</label>
+          <select id="paymentMethod" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm font-medium focus:outline-none focus:border-emerald-500">
+            <option value="ZeaPay Instant">ZeaPay Instant (Cashback 500 Poin Hijau)</option>
+            <option value="QRIS">QRIS (Semua E-Wallet & Mobile Banking)</option>
+            <option value="Transfer Virtual Account">Transfer Virtual Account</option>
+            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+          </select>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal Produk</span>
+            <span id="coSubtotal" class="font-semibold">Rp0</span>
+          </div>
+          <div class="flex justify-between text-emerald-700">
+            <span>Diskon Voucher</span>
+            <span id="coDiscount" class="font-semibold">-Rp0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Ongkos Kirim</span>
+            <span id="coShipping" class="font-semibold">Gratis</span>
+          </div>
+          <div class="border-t border-emerald-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
+            <span>Total Pembayaran</span>
+            <span id="coTotal" class="text-emerald-700">Rp0</span>
+          </div>
+          <div class="pt-1 text-center font-bold text-emerald-800 bg-white/80 rounded-lg py-1.5 mt-2">
+            🌍 Transaksi ini menyelamatkan <span id="coPlasticSaved">0g</span> sampah plastik!
+          </div>
+        </div>
+      </div>
+
+      <button onclick="confirmOrder()" class="w-full eco-gradient text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 hover:opacity-95 transition">
+        Bayar & Buat Pesanan Hijau
+      </button>
+    </div>
+  </div>
+
+  <!-- ORDERS & PLASTIC IMPACT MODAL -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-extrabold text-slate-800">Pesanan Saya & Jejak Dampak</h3>
+        <button onclick="closeOrdersModal()" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div id="ordersListContainer" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- CHAT SELLER MODAL -->
+  <div id="chatModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col h-[440px]">
+      <div class="eco-gradient text-white p-4 flex items-center justify-between">
+        <div>
+          <h4 id="chatStoreName" class="font-bold text-sm">Toko Eco</h4>
+          <p class="text-[11px] text-emerald-100">● Online • Membalas dalam beberapa menit</p>
+        </div>
+        <button onclick="closeChatModal()" class="text-white/80 hover:text-white">✕</button>
+      </div>
+      <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-stone-50 text-xs"></div>
+      <div class="p-3 border-t bg-white flex gap-2">
+        <input id="chatInput" type="text" placeholder="Tanya bahan kemasan atau stok..." class="flex-1 border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500" onkeypress="if(event.key==='Enter') sendChatMessage()">
+        <button onclick="sendChatMessage()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-emerald-700">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+    <span>🌿</span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // Katalog Produk Ramah Lingkungan Zeanature
+    const products = [
+      {
+        id: 1,
+        name: "Sikat Gigi Bambu Organik Soft Bristle (Isi 2)",
+        category: "Perawatan Diri",
+        price: 24000,
+        originalPrice: 35000,
+        plasticSaved: 38,
+        sold: 1420,
+        rating: 4.9,
+        store: "BambuNusantara Official",
+        city: "Bandung",
+        official: true,
+        freeShip: true,
+        flashSale: true,
+        stockLeft: 8,
+        variants: ["Charcoal Black", "Natural Bamboo", "Mint Green"],
+        emoji: "🪥",
+        bg: "bg-amber-100",
+        desc: "Gagang 100% bambu Moso biodegradable yang dapat terurai alami dalam 6 bulan. Bulu sikat lembut bebas BPA dan dikemas dalam kotak kertas kraft daur ulang."
+      },
+      {
+        id: 2,
+        name: "Sabun Batang Organik Tea Tree & Oatmeal (Zero Plastic)",
+        category: "Perawatan Diri",
+        price: 32000,
+        originalPrice: 45000,
+        plasticSaved: 55,
+        sold: 980,
+        rating: 4.9,
+        store: "BumiBotanicals",
+        city: "Yogyakarta",
+        official: true,
+        freeShip: true,
+        flashSale: true,
+        stockLeft: 5,
+        variants: ["Tea Tree + Oat", "Lavender + Shea", "Lemongrass + Clay"],
+        emoji: "🧼",
+        bg: "bg-emerald-100",
+        desc: "Menggantikan 1 botol sabun cair plastik 250ml. Dibuat secara cold-process dengan minyak zaitun, minyak kelapa murni, dan ekstrak alami tanpa SLS/Paraben."
+      },
+      {
+        id: 3,
+        name: "Set Alat Makan Kayu Jati & Sedotan Stainless Pouch",
+        category: "Dapur & Makan",
+        price: 49000,
+        originalPrice: 68000,
+        plasticSaved: 120,
+        sold: 2150,
+        rating: 4.8,
+        store: "KriyaHijau Studio",
+        city: "Jepara",
+        official: true,
+        freeShip: true,
+        flashSale: true,
+        stockLeft: 11,
+        variants: ["Pouch Kanvas Krem", "Pouch Hijau Sage"],
+        emoji: "🥢",
+        bg: "bg-orange-100",
+        desc: "Satu set lengkap sendok, garpu, sumpit kayu jati food-grade, plus 2 sedotan stainless steel dan sikat pembersih dalam pouch katun organik."
+      },
+      {
+        id: 4,
+        name: "Tumbler Vakum Stainless Steel 600ml Matte Eco",
+        category: "Dapur & Makan",
+        price: 115000,
+        originalPrice: 159000,
+        plasticSaved: 250,
+        sold: 1760,
+        rating: 5.0,
+        store: "ZeaHome Official",
+        city: "Jakarta Selatan",
+        official: true,
+        freeShip: true,
+        flashSale: true,
+        stockLeft: 4,
+        variants: ["Forest Emerald", "Sand Beige", "Slate Charcoal"],
+        emoji: "🍶",
+        bg: "bg-teal-100",
+        desc: "Tahan dingin 24 jam dan panas 12 jam. Membantu menghindari ratusan botol air mineral plastik sekali pakai setiap tahunnya."
+      },
+      {
+        id: 5,
+        name: "Tote Bag Kanvas Tebal Daur Ulang Kapas (Eco-Shopper)",
+        category: "Tas & Fashion",
+        price: 42000,
+        originalPrice: 55000,
+        plasticSaved: 95,
+        sold: 840,
+        rating: 4.8,
+        store: "LestariWeave",
+        city: "Surabaya",
+        official: false,
+        freeShip: true,
+        flashSale: false,
+        stockLeft: 25,
+        variants: ["Motif Daun Monstera", "Polos Broken White"],
+        emoji: "👜",
+        bg: "bg-lime-100",
+        desc: "Tas belanja lipat kuat menahan beban hingga 12 kg, terbuat dari serat kapas daur ulang dengan jahitan ganda."
+      },
+      {
+        id: 6,
+        name: "Loofah Spons Cuci Piring Alami Gambas Kering (3 Pcs)",
+        category: "Kebersihan Rumah",
+        price: 19500,
+        originalPrice: 28000,
+        plasticSaved: 45,
+        sold: 1310,
+        rating: 4.7,
+        store: "KebunOrganik ID",
+        city: "Bogor",
+        official: false,
+        freeShip: false,
+        flashSale: false,
+        stockLeft: 40,
+        variants: ["Ukuran Reguler (3 Pcs)", "Ukuran Jumbo (2 Pcs)"],
+        emoji: "🧽",
+        bg: "bg-yellow-100",
+        desc: "Pengganti spons cuci piring sintetis yang melepaskan mikroplastik. 100% dari buah gambas alami, tidak menggores teflon, dan bisa dikompos."
+      },
+      {
+        id: 7,
+        name: "Shampoo Bar Solid Rosemary & Peppermint (65g)",
+        category: "Perawatan Diri",
+        price: 54000,
+        originalPrice: 70000,
+        plasticSaved: 85,
+        sold: 690,
+        rating: 4.9,
+        store: "BumiBotanicals",
+        city: "Yogyakarta",
+        official: true,
+        freeShip: true,
+        flashSale: false,
+        stockLeft: 18,
+        variants: ["Rosemary Anti-Rontok", "Aloe Vera Lembut"],
+        emoji: "🌿",
+        bg: "bg-emerald-100",
+        desc: "Setara dengan 2 botol sampo cair 250ml. Praktis dibawa traveling tanpa takut tumpah dan bebas limbah botol plastik."
+      },
+      {
+        id: 8,
+        name: "Beeswax Food Wrap Pembungkus Makanan Reusable (Set 3)",
+        category: "Dapur & Makan",
+        price: 65000,
+        originalPrice: 89000,
+        plasticSaved: 110,
+        sold: 520,
+        rating: 4.8,
+        store: "KriyaHijau Studio",
+        city: "Jepara",
+        official: true,
+        freeShip: true,
+        flashSale: false,
+        stockLeft: 15,
+        variants: ["Motif Citrus", "Motif Botanical"],
+        emoji: "🍯",
+        bg: "bg-amber-100",
+        desc: "Kain katun organik berlapis lilin lebah alami untuk membungkus buah, sayur, atau roti pengganti plastic wrap sekali pakai. Bisa dicuci & dipakai hingga 1 tahun."
+      }
+    ];
+
+    const categories = ["Semua", "Perawatan Diri", "Dapur & Makan", "Tas & Fashion", "Kebersihan Rumah"];
+
+    // State Aplikasi
+    let selectedCategory = "Semua";
+    let quickFilters = { official: false, highImpact: false, freeShip: false };
+    let cart = [
+      { productId: 1, variant: "Natural Bamboo", qty: 1 },
+      { productId: 3, variant: "Pouch Hijau Sage", qty: 1 }
+    ];
+    let appliedVoucher = null;
+    let orders = [];
+    let currentChatStore = "";
+
+    const formatRp = (num) => "Rp" + num.toLocaleString("id-ID");
+
+    // Render Kategori
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = categories.map(cat => {
+        const active = selectedCategory === cat;
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full whitespace-nowrap transition ${
+          active ? "bg-emerald-600 text-white shadow-xs" : "bg-stone-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+        }">${cat}</button>`;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      applyFilters();
+    }
+
+    function toggleQuickFilter(key) {
+      quickFilters[key] = !quickFilters[key];
+      const btnMap = {
+        official: document.getElementById("filterOfficial"),
+        highImpact: document.getElementById("filterHighImpact"),
+        freeShip: document.getElementById("filterFreeShip")
+      };
+      const btn = btnMap[key];
+      if (quickFilters[key]) {
+        btn.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800");
+      } else {
+        btn.classList.remove("bg-emerald-50", "border-emerald-500", "text-emerald-800");
+      }
+      applyFilters();
+    }
+
+    function resetFilters() {
+      selectedCategory = "Semua";
+      quickFilters = { official: false, highImpact: false, freeShip: false };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "popular";
+      ["filterOfficial", "filterHighImpact", "filterFreeShip"].forEach(id => {
+        document.getElementById(id).classList.remove("bg-emerald-50", "border-emerald-500", "text-emerald-800");
+      });
+      renderCategories();
+      applyFilters();
+    }
+
+    // Render Flash Sale
+    function renderFlashSale() {
+      const flashItems = products.filter(p => p.flashSale);
+      const grid = document.getElementById("flashSaleGrid");
+      grid.innerHTML = flashItems.map(p => {
+        const discount = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+        return `
+          <div onclick="openProductModal(${p.id})" class="cursor-pointer border border-emerald-100 rounded-xl p-3 bg-emerald-50/30 hover:border-emerald-400 transition group">
+            <div class="relative ${p.bg} h-28 rounded-lg flex items-center justify-center text-5xl mb-2.5">
+              <span class="group-hover:scale-110 transition">${p.emoji}</span>
+              <span class="absolute top-2 left-2 bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">-${discount}%</span>
+              <span class="absolute bottom-2 right-2 bg-white/90 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">♻️ -${p.plasticSaved}g</span>
+            </div>
+            <div class="font-extrabold text-emerald-700 text-sm">${formatRp(p.price)}</div>
+            <div class="text-[11px] text-slate-400 line-through">${formatRp(p.originalPrice)}</div>
+            <div class="mt-2 bg-emerald-200/70 rounded-full h-3.5 overflow-hidden relative flex items-center justify-center">
+              <div class="bg-emerald-600 h-full absolute left-0 top-0" style="width: ${Math.max(25, 100 - p.stockLeft * 6)}%"></div>
+              <span class="relative z-10 text-[9px] font-extrabold text-white drop-shadow">Sisa ${p.stockLeft} stok</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Filter & Render Katalog Produk
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sort = document.getElementById("sortSelect").value;
+
+      let filtered = products.filter(p => {
+        const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.store.toLowerCase().includes(query) || p.city.toLowerCase().includes(query);
+        const matchOfficial = !quickFilters.official || p.official;
+        const matchImpact = !quickFilters.highImpact || p.plasticSaved >= 50;
+        const matchFreeShip = !quickFilters.freeShip || p.freeShip;
+        return matchCat && matchQuery && matchOfficial && matchImpact && matchFreeShip;
+      });
+
+      if (sort === "popular") filtered.sort((a, b) => b.sold - a.sold);
+      if (sort === "impact") filtered.sort((a, b) => b.plasticSaved - a.plasticSaved);
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-stone-200/80 overflow-hidden flex flex-col justify-between card-hover">
+          <div onclick="openProductModal(${p.id})" class="cursor-pointer">
+            <div class="relative ${p.bg} h-44 flex items-center justify-center text-6xl">
+              <span>${p.emoji}</span>
+              <span class="absolute top-2.5 left-2.5 bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                ♻️ Hemat ${p.plasticSaved}g Plastik
+              </span>
+              ${p.freeShip ? `<span class="absolute bottom-2.5 left-2.5 bg-white/95 text-emerald-700 text-[10px] font-extrabold px-2 py-0.5 rounded border border-emerald-200">Bebas Ongkir</span>` : ""}
+            </div>
+            <div class="p-3.5 space-y-1.5">
+              <div class="flex items-center gap-1.5">
+                ${p.official ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold px-1.5 py-0.5 rounded">Official</span>` : ""}
+                <span class="text-[11px] text-slate-400 truncate">${p.store}</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-sm line-clamp-2 leading-snug min-h-[40px]">${p.name}</h3>
+              <div class="pt-1">
+                <div class="text-base font-extrabold text-emerald-700">${formatRp(p.price)}</div>
+                <div class="text-[11px] text-slate-400 line-through">${formatRp(p.originalPrice)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <span>⭐ ${p.rating} • Terjual ${p.sold}</span>
+                <span>📍 ${p.city}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5">
+            <button onclick="addToCart(${p.id}, '${p.variants[0]}', 1)" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs border border-emerald-200 hover:border-emerald-600 transition">
+              + Keranjang
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Product Detail Modal
+    let modalQty = 1;
+    let modalVariant = "";
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      modalQty = 1;
+      modalVariant = p.variants[0];
+
+      const modal = document.getElementById("productModal");
+      const content = document.getElementById("productModalContent");
+      content.innerHTML = `
+        <div class="p-5 md:p-6 space-y-5">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">${p.category}</span>
+            <button onclick="closeProductModal()" class="p-1.5 bg-stone-100 hover:bg-stone-200 rounded-lg text-slate-600">✕</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="${p.bg} rounded-2xl h-56 md:h-64 flex flex-col items-center justify-center relative">
+              <span class="text-7xl">${p.emoji}</span>
+              <div class="mt-4 bg-white/90 px-3 py-1 rounded-full text-xs font-extrabold text-emerald-800">
+                🌍 Mengurangi ${p.plasticSaved}g sampah plastik / item
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${p.name}</h2>
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <span class="font-bold text-amber-500">⭐ ${p.rating}</span>
+                <span>•</span>
+                <span>${p.sold} Terjual</span>
+                <span>•</span>
+                <span>📍 ${p.city}</span>
+              </div>
+
+              <div class="bg-stone-50 p-3 rounded-xl">
+                <div class="text-2xl font-extrabold text-emerald-700">${formatRp(p.price)}</div>
+                <div class="text-xs text-slate-400 line-through">${formatRp(p.originalPrice)}</div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-slate-700 mb-1.5">Pilih Varian:</div>
+                <div id="variantButtons" class="flex flex-wrap gap-2">
+                  ${p.variants.map((v, idx) => `
+                    <button onclick="selectVariant('${v}', this)" class="variant-btn px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                      idx === 0 ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-stone-200 text-slate-600"
+                    }">${v}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <span class="text-xs font-bold text-slate-700">Jumlah:</span>
+                <div class="flex items-center border border-stone-300 rounded-lg overflow-hidden">
+                  <button onclick="changeModalQty(-1)" class="px-3 py-1 bg-stone-100 hover:bg-stone-200 font-bold">-</button>
+                  <span id="modalQtyDisplay" class="px-4 py-1 text-xs font-bold">1</span>
+                  <button onclick="changeModalQty(1)" class="px-3 py-1 bg-stone-100 hover:bg-stone-200 font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-b border-stone-200 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-sm">
+                ${p.store[0]}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                  ${p.store} ${p.official ? "✅" : ""}
+                </div>
+                <div class="text-[11px] text-slate-500">Kemasan 100% Bebas Plastik • ${p.city}</div>
+              </div>
+            </div>
+            <button onclick="openChatModal('${p.store}')" class="px-3 py-1.5 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-xl text-xs font-bold transition">
+              💬 Chat Penjual
+            </button>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold text-slate-800 mb-1">Deskripsi & Dampak Lingkungan</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="addToCart(${p.id}, modalVariant, modalQty); closeProductModal();" class="py-3 rounded-xl border-2 border-emerald-600 text-emerald-700 font-bold text-xs hover:bg-emerald-50 transition">
+              + Masukkan Keranjang
+            </button>
+            <button onclick="buyNow(${p.id})" class="py-3 rounded-xl eco-gradient text-white font-bold text-xs shadow-md hover:opacity-95 transition">
+              Beli Langsung
+            </button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function selectVariant(v, el) {
+      modalVariant = v;
+      document.querySelectorAll(".variant-btn").forEach(btn => {
+        btn.classList.remove("border-emerald-600", "bg-emerald-50", "text-emerald-800");
+        btn.classList.add("border-stone-200", "text-slate-600");
+      });
+      el.classList.add("border-emerald-600", "bg-emerald-50", "text-emerald-800");
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("modalQtyDisplay").innerText = modalQty;
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    // Cart Management
+    function addToCart(productId, variant, qty) {
+      const existing = cart.find(c => c.productId === productId && c.variant === variant);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ productId, variant, qty });
+      }
+      updateCartUI();
+      openToast("Produk ditambahkan ke Keranjang Hijau!");
+    }
+
+    function buyNow(productId) {
+      addToCart(productId, modalVariant, modalQty);
+      closeProductModal();
+      openCheckoutModal();
+    }
+
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById("voucherInput");
+      const code = (input ? input.value : "ZEAGREEN10").trim().toUpperCase();
+      if (code === "ZEAGREEN10") {
+        appliedVoucher = { code: "ZEAGREEN10", rate: 0.1 };
+        openToast("Voucher ZEAGREEN10 berhasil dipakai (Diskon 10%)!");
+        updateCartUI();
+      } else {
+        openToast("Kode tidak valid. Coba gunakan: ZEAGREEN10");
+      }
+    }
+
+    function copyPromoCode() {
+      navigator.clipboard?.writeText("ZEAGREEN10");
+      appliedVoucher = { code: "ZEAGREEN10", rate: 0.1 };
+      updateCartUI();
+      openToast("Kode ZEAGREEN10 disalin & otomatis aktif di keranjang!");
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      let totalPlastic = 0;
+      let totalItems = 0;
+      cart.forEach(item => {
+        const p = products.find(prod => prod.id === item.productId);
+        if (p) {
+          subtotal += p.price * item.qty;
+          totalPlastic += p.plasticSaved * item.qty;
+          totalItems += item.qty;
+        }
+      });
+      const discount = appliedVoucher ? Math.round(subtotal * appliedVoucher.rate) : 0;
+      return { subtotal, discount, total: subtotal - discount, totalPlastic, totalItems };
+    }
+
+    function updateCartUI() {
+      const { subtotal, discount, total, totalPlastic, totalItems } = getCartTotals();
+      document.getElementById("cartCountBadge").innerText = totalItems;
+
+      const pastPlastic = orders.reduce((sum, o) => sum + o.plasticSaved, 0);
+      document.getElementById("headerPlasticSaved").innerText = `${pastPlastic + totalPlastic}g Terselamatkan`;
+
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14">
+            <div class="text-5xl mb-3">🛍️</div>
+            <p class="font-bold text-slate-700">Keranjangmu masih kosong</p>
+            <p class="text-xs text-slate-400 mt-1">Yuk pilih produk ramah lingkungan untuk bumi lebih baik!</p>
+          </div>
+        `;
+        footer.innerHTML = "";
+        return;
+      }
+
+      // Group items by store
+      const grouped = {};
+      cart.forEach((item, idx) => {
+        const p = products.find(prod => prod.id === item.productId);
+        if (!grouped[p.store]) grouped[p.store] = [];
+        grouped[p.store].push({ ...item, product: p, cartIndex: idx });
+      });
+
+      container.innerHTML = Object.entries(grouped).map(([store, items]) => `
+        <div class="border border-stone-200 rounded-xl p-3 space-y-3">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <span class="text-xs font-extrabold text-slate-800">🏪 ${store}</span>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Zero-Plastic Pack</span>
+          </div>
+          ${items.map(it => `
+            <div class="flex gap-3 items-center">
+              <div class="${it.product.bg} w-14 h-14 rounded-xl flex items-center justify-center text-2xl shrink-0">
+                ${it.product.emoji}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-slate-800 truncate">${it.product.name}</div>
+                <div class="text-[11px] text-slate-400">Varian: ${it.variant}</div>
+                <div class="text-xs font-extrabold text-emerald-700 mt-0.5">${formatRp(it.product.price)}</div>
+              </div>
+              <div class="flex items-center border rounded-lg overflow-hidden text-xs">
+                <button onclick="updateCartQty(${it.cartIndex}, -1)" class="px-2 py-1 bg-stone-100 font-bold">-</button>
+                <span class="px-2.5 font-bold">${it.qty}</span>
+                <button onclick="updateCartQty(${it.cartIndex}, 1)" class="px-2 py-1 bg-stone-100 font-bold">+</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const bottles = (totalPlastic / 15).toFixed(1);
+      footer.innerHTML = `
+        <div class="bg-emerald-100/70 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-900 flex items-center justify-between">
+          <span>♻️ Hemat <strong>${totalPlastic}g plastik</strong> (≈ ${bottles} botol air)</span>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="voucherInput" type="text" value="${appliedVoucher ? appliedVoucher.code : ''}" placeholder="Kode promo (ZEAGREEN10)" class="flex-1 border border-stone-300 rounded-xl px-3 py-2 text-xs uppercase focus:outline-none focus:border-emerald-500">
+          <button onclick="applyPromoCode()" class="bg-slate-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-slate-700">Pakai</button>
+        </div>
+
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-500">
+            <span>Subtotal</span>
+            <span>${formatRp(subtotal)}</span>
+          </div>
+          ${discount > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Diskon ZEAGREEN10</span><span>-${formatRp(discount)}</span></div>` : ""}
+          <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1">
+            <span>Total</span>
+            <span class="text-emerald-700">${formatRp(total)}</span>
+          </div>
+        </div>
+
+        <button onclick="openCheckoutModal()" class="w-full eco-gradient text-white font-bold py-3 rounded-xl text-sm shadow-md hover:opacity-95 transition">
+          Checkout Sekarang (${totalItems})
+        </button>
+      `;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    // Checkout Flow
+    function openCheckoutModal() {
+      toggleCart(false);
+      updateCheckoutTotal();
+      document.getElementById("checkoutModal").classList.remove("hidden");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.add("hidden");
+    }
+
+    function updateCheckoutTotal() {
+      const { subtotal, discount, total, totalPlastic } = getCartTotals();
+      const selectedCourier = document.querySelector('input[name="courier"]:checked');
+      const shippingCost = selectedCourier ? parseInt(selectedCourier.value) : 0;
+
+      document.getElementById("coSubtotal").innerText = formatRp(subtotal);
+      document.getElementById("coDiscount").innerText = "-" + formatRp(discount);
+      document.getElementById("coShipping").innerText = shippingCost === 0 ? "Gratis" : formatRp(shippingCost);
+      document.getElementById("coTotal").innerText = formatRp(total + shippingCost);
+      document.getElementById("coPlasticSaved").innerText = totalPlastic + "g";
+    }
+
+    function confirmOrder() {
+      const { total, totalPlastic, totalItems } = getCartTotals();
+      const selectedCourier = document.querySelector('input[name="courier"]:checked');
+      const shippingCost = selectedCourier ? parseInt(selectedCourier.value) : 0;
+      const courierName = selectedCourier ? selectedCourier.dataset.name : "ZeaBike EV";
+      const payment = document.getElementById("paymentMethod").value;
+      const address = document.getElementById("checkoutAddress").value;
+
+      const newOrder = {
+        id: "ZEA-" + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }),
+        itemsCount: totalItems,
+        totalPaid: total + shippingCost,
+        plasticSaved: totalPlastic,
+        courier: courierName,
+        payment,
+        address,
+        status: "Dikemas dengan Kardus Daur Ulang"
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      appliedVoucher = null;
+      updateCartUI();
+
+      const badge = document.getElementById("orderBadge");
+      badge.innerText = orders.length;
+      badge.classList.remove("hidden");
+
+      closeCheckoutModal();
+      openOrdersModal();
+      openToast("Pesanan berhasil dibuat! Terima kasih telah memilih bumi.");
+    }
+
+    // Orders & Impact Modal
+    function openOrdersModal() {
+      const container = document.getElementById("ordersListContainer");
+      const totalPlasticAll = orders.reduce((s, o) => s + o.plasticSaved, 0);
+
+      let headerSummary = `
+        <div class="eco-gradient text-white rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-emerald-100">Total Sampah Plastik Dihindari</div>
+            <div class="text-2xl font-extrabold">${totalPlasticAll} gram</div>
+            <div class="text-[11px] text-emerald-100 mt-0.5">Setara ${(totalPlasticAll / 15).toFixed(1)} botol plastik sekali pakai</div>
+          </div>
+          <div class="text-4xl">🌍</div>
+        </div>
+      `;
+
+      if (orders.length === 0) {
+        container.innerHTML = headerSummary + `
+          <div class="text-center py-8 text-slate-500 text-xs">
+            Belum ada riwayat pesanan. Yuk mulai transaksi ramah lingkungan pertamamu!
+          </div>
+        `;
+      } else {
+        container.innerHTML = headerSummary + orders.map(o => `
+          <div class="border border-stone-200 rounded-xl p-3.5 space-y-2 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="font-extrabold text-slate-800">${o.id}</span>
+              <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full text-[11px]">${o.status}</span>
+            </div>
+            <div class="text-slate-500">${o.date} • ${o.itemsCount} Produk • ${o.courier}</div>
+            <div class="flex justify-between items-center pt-1 border-t border-stone-100">
+              <span class="font-bold text-emerald-700">♻️ Hemat ${o.plasticSaved}g Plastik</span>
+              <span class="font-extrabold text-slate-900">Total: ${formatRp(o.totalPaid)}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("ordersModal").classList.remove("hidden");
+    }
+
+    function openImpactModal() {
+      openOrdersModal();
+    }
+
+    function closeOrdersModal() {
+      document.getElementById("ordersModal").classList.add("hidden");
+    }
+
+    // Chat Seller
+    function openChatModal(storeName) {
+      currentChatStore = storeName;
+      document.getElementById("chatStoreName").innerText = storeName;
+      document.getElementById("chatMessages").innerHTML = `
+        <div class="bg-white border border-stone-200 rounded-xl p-2.5 max-w-[80%]">
+          Halo kak! Selamat datang di <strong>${storeName}</strong> 🌿. Semua produk kami ready stock dan dikirim menggunakan kemasan 100% bebas plastik. Ada yang bisa kami bantu?
+        </div>
+      `;
+      document.getElementById("chatModal").classList.remove("hidden");
+    }
+
+    function closeChatModal() {
+      document.getElementById("chatModal").classList.add("hidden");
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const box = document.getElementById("chatMessages");
+      box.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-emerald-600 text-white rounded-xl p-2.5 max-w-[80%]">${msg}</div>
+        </div>
+      `;
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+
+      setTimeout(() => {
+        box.innerHTML += `
+          <div class="bg-white border border-stone-200 rounded-xl p-2.5 max-w-[80%]">
+            Siap kak! Pesanan yang masuk hari ini langsung kami proses dengan kemasan kertas kraft & lakban kertas ramah lingkungan ya 🌱.
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+      }, 600);
+    }
+
+    // Toast Helper
+    function openToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").innerText = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // Flash Sale Countdown Timer
+    let totalSeconds = 2 * 3600 + 45 * 60 + 19;
+    setInterval(() => {
+      if (totalSeconds <= 0) return;
+      totalSeconds--;
+      const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSeconds % 60).padStart(2, "0");
+      document.getElementById("timerH").innerText = h;
+      document.getElementById("timerM").innerText = m;
+      document.getElementById("timerS").innerText = s;
+    }, 1000);
+
+    // Initial Render
+    renderCategories();
+    renderFlashSale();
+    applyFilters();
+    updateCartUI();
+  </script>
+</body>
+</html>
